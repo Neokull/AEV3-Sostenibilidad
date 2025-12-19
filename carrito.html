@@ -1,0 +1,31 @@
+<!doctypehtml><html lang=es><meta charset=UTF-8><meta content="width=device-width,initial-scale=1"name=viewport><title>Carrito</title><link href=style.css rel=stylesheet><header><h1>🛒 Carrito de Compras</h1><a class=btn-carrito-header href=index.html>← Volver a la tienda</a></header><main id=cart></main><script>function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const container = document.getElementById("cart");
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p>El carrito está vacío.</p>";
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item, index) => `
+        <div class="item">
+          <img src="${item.image}" width="80" />
+          <h3>${item.name}</h3>
+          <p>$${item.price}</p>
+          <button onclick="removeItem(${index})">Eliminar</button>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function removeItem(i) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(i, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    loadCart();</script>
